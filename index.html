@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Monsieur+La+Doulaise&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cause:wght@100..900&family=Imperial+Script&family=Monsieur+La+Doulaise&family=Story+Script&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cause:wght@100..900&family=Imperial+Script&family=Monsieur+La+Doulaise&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="preloader" id="preloader">
+        <div class="preloaded-text">Loading...</div>
+    </div>
+
+    <header class="header-container">
+      <nav class="liquid-navbar">
+        <div class="logo">Saki<span>Shop</span></div>
+        <ul class="nav-links">
+          <li><a href="#">Trang chủ</a></li>
+          <li><a href="#">Sản phẩm</a></li>
+          <li><a href="#">Liên hệ</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="content" id="content">
+      <h1>Chúng tôi mang đến những sản phẩm chất lượng</h1>
+    </main>
+
+    <div class="N1">
+        <h1>Chào mừng đến với SakiShop</h1>
+        <p>Chúng tôi cung cấp các sản phẩm chất lượng cao với giá cả hợp</p>
+    </div>
+
+    <div class="product-card">
+        <img src="./images/h1.png" alt="h1">
+        <h3>Áo dài Việt Nam</h3>
+        <p class="price">$19.99</p>
+        <button class="xemthem" onclick="xemthem(1)">
+            Xem chi tiết
+        </button>
+        <button class="add-to-cart" onclick="addToCart(1)">
+            Thêm vào giỏ
+        </button>
+    </div>
+
+    <div class="anh1">
+        <img src="./images/h2.png" alt="h2">      
+        <h4>Áo dài Việt Nam</h4>  
+        <p class="price">$29.99</p>
+<div class="product-description">
+    <p>Áo dài Việt Nam mang trong từng nếp lụa một hành trình lịch sử kéo dài qua nhiều thế kỷ, khởi nguồn từ chiếc áo giao lĩnh rộng rãi thời Lý – Trần, dần biến chuyển thành áo tứ thân giản dị, phóng khoáng của người phụ nữ đồng bằng Bắc Bộ.</p>
+    
+    <p>Đến thời Nguyễn, nơi cung đình Huế nghiêm cẩn, áo ngũ thân xuất hiện như một chuẩn mực của trang phục quý tộc với năm vạt áo tượng trưng cho tứ thân phụ mẫu và chính người mặc, thể hiện triết lý nhân sinh sâu sắc.</p>
+    
+    <p>Nhưng phải đến cuộc cách tân táo bạo của họa sĩ Cát Tường năm 1934, chiếc áo dài mới thực sự bước lên đỉnh cao của nghệ thuật phục sức: chỉ còn hai tà trước sau, cổ ôm khít tôn vẻ thanh tú, đường cắt eo tinh xảo tôn vinh từng đường cong mềm mại như một tác phẩm điêu khắc sống động.</p>
+    
+    <p>Sự sang trọng của áo dài toát lên từ chính chất liệu dệt nên nó: những tấm lụa tơ tằm dày dặn và óng ả, thêu tay tỉ mỉ những đóa sen, cành trúc hay phượng hoàng bằng chỉ kim tuyến lấp lánh như sao đêm.</p>
+    
+    <p>Từng đường kim mũi chỉ được may ẩn khéo léo, đường tà lượn mềm như làn gió, thướt tha bên mỗi bước đi khiến người mặc như lướt trên mây.</p>
+    
+    <p>Hai tà áo tung bay nhẹ nhàng mà kiêu hãnh, vừa kín đáo e ấp, vừa phô bày trọn vẹn vẻ đẹp thanh lịch và kiêu sa của người phụ nữ Việt – một vẻ đẹp vượt thời gian, như đóa sen vươn mình khỏi bùn lầy, tỏa hương thanh khiết giữa muôn sắc màu của nhân gian.</p>
+</div>
+        <button class="xemthem1" onclick="xemthem1(2)">
+            Xem chi tiết về bộ sưu tập Áo dài Việt Nam
+        </button>
+    </div>
+
+    <script>
+    window.addEventListener("load", () => {
+        const preloader = document.getElementById("preloader");
+        const content = document.getElementById("content");
+
+        setTimeout(() => {
+            preloader.classList.add("hide");
+
+            setTimeout(() => {
+                preloader.remove();
+                if(content) {
+                    content.classList.add("show");
+                }
+            }, 900);
+        }, 700);
+    });
+    </script>
+
+<footer class="footer">
+    <div class="footer-social">
+
+    <a href="https://www.facebook.com/ethprr" target="_blank">
+        <i class="fa-brands fa-facebook"></i>
+        Facebook
+    </a>
+
+    <a href="https://tiktok.com/@tencuaban" target="_blank">
+        <i class="fa-brands fa-tiktok"></i>
+        TikTok
+    </a>
+
+    <a href="https://instagram.com/tencuaban" target="_blank">
+        <i class="fa-brands fa-instagram"></i>
+        Instagram
+    </a>
+
+    <a class="phone-btn" href="tel:0982397832">
+        <i class="fa-brands fa-viber"></i>
+            Liên hệ ngay
+    </a>
+
+    <a href="mailto:koishykana@gmail.com" target="_blank">
+        <i class="fa-solid fa-envelope"></i>
+        Email
+    </a>
+
+    <a href="https://zalo.me/0982397832" target="_blank">
+        <i class="fa-brands fa-circle-zulip"></i>
+        Zalo
+    </a>
+</div>
+</footer>
+</body>
+</html>
