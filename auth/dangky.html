@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SakiShop - Đăng Ký Kính Lỏng</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cause&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="nihao.css">
+</head>
+<body>
+
+    <div class="glass-card-container">
+        <div class="glass-card-effect-backdrop"></div>
+        <div class="glass-card-effect top"></div>
+        <div class="glass-card-effect bottom"></div>
+        <div class="glass-card-effect left"></div>
+        <div class="glass-card-effect right"></div>
+
+        <div class="glass-card-content">
+            <h2>Tạo Tài Khoản</h2>
+            <form id="registerForm" onsubmit="openOtpModal(event)">
+                <div class="input-group">
+                    <input type="text" id="regDisplay" placeholder="Tên hiển thị (Yêu Cầu Sử Dụng Tên Thật)" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="regUsername" placeholder="Tên đăng nhập" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="regEmail" placeholder="Gmail" required>
+                </div>
+                <div class="input-group">
+                    <input type="tel" id="regPhone" placeholder="Số điện thoại" pattern="[0-9]{10}" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="regPassword" placeholder="Mật khẩu" oninput="validatePassword()" required>
+                </div>
+
+                <div class="password-requirements">
+                    <span id="reqLength" class="requirement invalid">✕ Dài hơn 7 chữ</span>
+                    <span id="reqUpper" class="requirement invalid">✕ Có chữ hoa</span>
+                    <span id="reqLower" class="requirement invalid">✕ Có chữ thường</span>
+                    <span id="reqNumber" class="requirement invalid">✕ Có số</span>
+                    <span id="reqSpecial" class="requirement invalid">✕ Có kí tự đặc biệt</span>
+                </div>
+
+                <button type="submit" id="submitBtn" class="glass-btn-submit" disabled>
+                    <span>Truy cập vào <strong>Saki</strong></span>
+                </button>
+            </form>
+
+            <div class="switch-page-link">
+                Đã có tài khoản? <a href="dangnhap.html">Đăng nhập ngay</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="otpModal">
+        <div class="glass-card-container" style="max-width: 340px;">
+            <div class="glass-card-effect-backdrop"></div>
+            <div class="glass-card-effect top"></div><div class="glass-card-effect bottom"></div>
+            <div class="glass-card-content" style="padding: 20px;">
+                <h3>Xác Minh OTP</h3>
+                <p style="font-size: 0.85rem; color: #444; margin-bottom: 15px;">Nhập mã 6 số gửi về máy bạn (Mẫu: 123456)</p>
+                <div class="input-group">
+                    <input type="text" id="otpInput" placeholder="000000" maxlength="6" style="text-align:center; font-size:1.4rem; letter-spacing:5px;">
+                </div>
+                <button class="glass-btn-submit" onclick="verifyOtp()"><span>Xác nhận</span></button>
+            </div>
+        </div>
+    </div>
+
+    <svg style="display:none;">
+      <filter id="distortion">
+        <feTurbulence type="turbulence" baseFrequency="0.01 0.1" numOctaves="1" result="turbulence"/>
+        <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </svg>
+
+    <script>
+        function validatePassword() {
+            const pass = document.getElementById('regPassword').value;
+            const checks = {
+                reqLength: pass.length > 7,
+                reqUpper: /[A-Z]/.test(pass),
+                reqLower: /[a-z]/.test(pass),
+                reqNumber: /[0-9]/.test(pass),
+                reqSpecial: /[!@#$%^&*(),.?":{}|<>]/.test(pass)
+            };
+            let valids = 0;
+            for (const [id, ok] of Object.entries(checks)) {
+                const el = document.getElementById(id);
+                if (ok) { el.className = "requirement valid"; el.innerText = el.innerText.replace('✕', '✓'); valids++; }
+                else { el.className = "requirement invalid"; el.innerText = el.innerText.replace('✓', '✕'); }
+            }
+            document.getElementById('submitBtn').disabled = (valids !== 5);
+        }
+
+        function openOtpModal(e) { e.preventDefault(); document.getElementById('otpModal').classList.add('active'); }
+        
+        function verifyOtp() {
+            if(document.getElementById('otpInput').value === "123456") {
+                alert("Xác minh thành công! Quay lại đăng nhập.");
+                window.location.href = "dangnhap.html";
+            } else { alert("Mã sai rồi, thử lại nha!"); }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if(new URLSearchParams(window.location.search).get('redirectFrom') === 'google') {
+                alert("Vui lòng điền hết thông tin mật khẩu và SĐT để kích hoạt tài khoản Google!");
+            }
+        });
+    </script>
+</body>
+</html>

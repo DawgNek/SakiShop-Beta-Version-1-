@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SakiShop - Đăng Nhập Kính Lỏng</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cause&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="nihao.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+    <div class="glass-card-container">
+        <div class="glass-card-effect-backdrop"></div>
+        <div class="glass-card-effect top"></div>
+        <div class="glass-card-effect bottom"></div>
+        <div class="glass-card-effect left"></div>
+        <div class="glass-card-effect right"></div>
+
+        <div class="glass-card-content">
+            <h2>SakiShop</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <input type="text" id="loginIdentifier" placeholder="Gmail hoặc Tên đăng nhập" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="loginPassword" placeholder="Mật khẩu" required>
+                </div>
+                
+                <button type="submit" class="glass-btn-submit">
+                    <span>Đăng nhập</span>
+                </button>
+            </form>
+
+            <div class="divider">Hoặc</div>
+
+            <div id="g_id_onload"
+                 data-client_id="YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+                 data-context="signin"
+                 data-ux_mode="popup"
+                 data-callback="handleGoogleLogin"
+                 data-auto_prompt="false">
+            </div>
+            <div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="outline" data-size="large" data-width="100%"></div>
+
+            <div class="switch-page-link">
+                Chưa có tài khoản? <a href="dangky.html">Đăng ký ngay</a>
+            </div>
+        </div>
+    </div>
+
+    <svg style="display:none;">
+      <filter id="distortion">
+        <feTurbulence type="turbulence" baseFrequency="0.01 0.1" numOctaves="1" result="turbulence"/>
+        <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </svg>
+
+    <script>
+        function handleLogin(e) {
+            e.preventDefault();
+            alert("Đang xác thực thông tin đăng nhập...");
+        }
+
+        function handleGoogleLogin(response) {
+            let accountExists = false;
+            if (accountExists) {
+                window.location.href = "index.html"; 
+            } else {
+                alert("Tài khoản chưa tồn tại! Hệ thống tự động chuyển sang trang đăng ký.");
+                window.location.href = "dangky.html?redirectFrom=google";
+            }
+        }
+    </script>
+</body>
+</html>

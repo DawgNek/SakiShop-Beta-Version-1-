@@ -219,7 +219,19 @@ body {
   margin-bottom: 15px;
 }
 
-.xemthem, .product-card .add-to-cart {
+.xemthem,.product-card .add-to-cart {
+  font-family: "Cause", cursive;
+  font-size: 16px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.8);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.xemchitiet {
   font-family: "Cause", cursive;
   font-size: 16px;
   width: 100%;
